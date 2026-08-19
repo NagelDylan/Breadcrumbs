@@ -4,6 +4,9 @@ A travel-journal Android app that turns your trip photos into an interactive tim
 
 <img src="images/appScreenshot.png" width="300" alt="Breadcrumbs app screenshot">
 
+### Video Walkthrough
+[Watch on YouTube](https://www.youtube.com/watch?v=u_c2kvMxSnY)
+
 ## Features
 
 - **Journeys** — create trips, add stops, and attach photos to build a timeline of a trip
