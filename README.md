@@ -33,8 +33,6 @@ app/src/main/java/com/example/breadcrumbs/
 ├── ui/          # Compose screens and components
 ├── viewmodels/  # Screen state and business logic
 └── utils/       # Image loading and photo/EXIF helpers
-
-supabase-backend/  # Archived schema reference (see its README)
 ```
 
 ## Getting Started
@@ -46,16 +44,12 @@ supabase-backend/  # Archived schema reference (see its README)
 
 The app is wired up to its own Supabase project (Postgres, Auth, Storage) out of the box — only the Mapbox token needs to be supplied locally.
 
-## Backend
-
-The Supabase project backing this app (schema, RLS-gated Postgres functions, etc.) is archived under [`supabase-backend/`](supabase-backend/README.md) as a read-only reference.
-
 ## My Contributions
 
 Breadcrumbs was built by a 4-person team as a university project. My focus areas:
 
-- **Backend** — the Supabase project end-to-end: schema design, RLS policies, Postgres functions, and edge functions
-- **Map screen** — the Mapbox integration, including loading and mapping Postgres trip data (stops, routes) onto the Compose map
+- **Backend (Supabase)** — designed the Postgres schema (`trips`, `trip_members`, `trip_stops`, `trip_photos`, `friends`), with PostGIS geography columns for stop/photo locations. Wrote the security-definer Postgres functions backing RLS (`is_trip_creator`, `is_trip_member`, `can_read_trip`, `are_friends`), the zoom-aware map query functions (`get_visible_map_nodes`/`get_visible_map_edges`, viewport clustering via `cluster_radius_m`/`map_detail_mode`), and maintenance functions (`sync_user_countries_visited`, `update_trip_photo_metadata`).
+- **Map screen** — the Mapbox Compose integration end-to-end: debounced viewport-change handling that re-queries Postgres for the nodes/edges visible in the current map bounds, decoding the RPC responses into UI models, signing time-limited Storage URLs for photo thumbnails, rendering trip routes as polylines with clustered photo-stack pins, and a country-boundary fill layer that highlights countries visited across a user's trips.
 
 ## Team
 
