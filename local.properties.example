@@ -1,0 +1,7 @@
+# Copy this file to local.properties (already gitignored) and fill in your own values.
+
+# Android SDK location (Android Studio usually fills this in automatically).
+# sdk.dir=/path/to/Android/sdk
+
+# Mapbox public access token, from https://account.mapbox.com/access-tokens/
+MAPBOX_ACCESS_TOKEN=pk.your_mapbox_token_here
